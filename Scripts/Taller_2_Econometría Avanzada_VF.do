@@ -10,14 +10,16 @@
 *******************************************************************************
 
 clear all
-cd "C:\Users\Marlon Angulo\Desktop\Maestría Andes\Econometría Avanzada\Taller 2\Punto 1"
 ssc install rdrobust
 ssc install rddensity
 net install lpdensity, from(https://raw.githubusercontent.com/nppackages/lpdensity/master/stata) replace
 *******************************************************************************
 * 						1.
 *******************************************************************************
-use hansen-dwi
+* Descargar la base directamente desde GitHub
+copy "https://raw.githubusercontent.com/9marlon9/Taller-EcAv-2/master/Bases/hansen-dwi.dta" "hansen-dwi.dta", replace
+* Abrir la base
+use "hansen-dwi.dta", clear
 
 * Usar el bac mínimo
 gen bac_min = min(bac1, bac2)
@@ -487,10 +489,13 @@ graph export "figura7_placebo_tests.pdf", replace
 * 							SEGUNDO EJERCICIO
 *******************************************************************************
 clear all
-cd "C:\Users\Marlon Angulo\Desktop\Maestría Andes\Econometría Avanzada\Taller 2\Punto 2"
- ssc install ranktest
+set more off
+ssc install ranktest
+* Descargar la base directamente desde GitHub 
+copy "https://raw.githubusercontent.com/9marlon9/Taller-EcAv-2/master/Bases/Lumeria1989.dta" "Lumeria1989.dta", replace
 
-use Lumeria1989
+* Abrir la base
+use "Lumeria1989.dta", clear
 
 *******************************************************************************
 * 				 	1. 
@@ -565,16 +570,18 @@ estimates store IV
 *******************************************************************************
 * 							TERCER EJERCICIO
 *******************************************************************************
-
 clear all
-*log using "Análisis conjunto sin F.E", replace text
-cd "C:\Users\Marlon Angulo\Desktop\Maestría Andes\Econometría Avanzada\Taller 2\Punto 3"
-use sisben
+set more off
+
+* Descargar la base directamente desde GitHub (versión RAW)
+copy "https://raw.githubusercontent.com/9marlon9/Taller-EcAv-2/master/Bases/estimation_sample.dta" "estimation_sample.dta", replace
+
+* Abrir la base
+use "estimation_sample.dta", clear
 
 *******************************************************************************
 * 					1. Descriptivas Variables Clave
 *******************************************************************************
-use estimation_sample
 * Diferencia de medias para cada variable de resultado
 ttest Nacimiento, by(Rechazo)
 ttest Muerte, by(Rechazo) 
@@ -589,7 +596,16 @@ reg Infeccion Rechazo, robust
 *******************************************************************************
 * 					3. Descriptivas SISBEN
 *******************************************************************************
-use sisben
+
+clear all
+set more off
+
+* Descargar la base directamente desde GitHub (
+copy "https://raw.githubusercontent.com/9marlon9/Taller-EcAv-2/master/Bases/sisben.dta" "sisben.dta", replace
+
+* Abrir la base
+use "sisben.dta", clear
+
 
 * Para la columna (1): Viven en Medellín (todos)
 sum age_census no_educ prim_educ sec_educ bach_educ sup_educ sisben_score n_household any_children
@@ -600,7 +616,7 @@ sum age_census no_educ prim_educ sec_educ bach_educ sup_educ sisben_score n_hous
 * Para la columna (3): Tutela acceso IVE  
 sum age_census no_educ prim_educ sec_educ bach_educ sup_educ sisben_score n_household any_children if tutela_ive == 1
 
-* También necesito el número de observaciones para cada grupo:
+* Observaciones para cada grupo:
 count if tutela == 1
 count if tutela_ive == 1
 
@@ -608,8 +624,15 @@ count if tutela_ive == 1
 *******************************************************************************
 * 					4. Descriptivas Variables Clave
 *******************************************************************************
+clear all
+set more off
 
-use casos_tutelas
+* Descargar la base directamente desde GitHub (versión RAW)
+copy "https://raw.githubusercontent.com/9marlon9/Taller-EcAv-2/master/Bases/casos_tutelas.dta" "casos_tutelas.dta", replace
+
+* Abrir la base
+use "casos_tutelas.dta", clear
+
 
 * Filtrar solo tutelas de acceso a IVE
 keep if tutela_ive == 1
@@ -656,7 +679,7 @@ count
 * 	5. Metodología econométrica para refutar el argumento de "judge leniency"
 *******************************************************************************
 
-use casos_tutelas, replace
+use "casos_tutelas.dta", replace
 
 * 1. Verificar datos disponibles
 tab tutela_ive
@@ -686,7 +709,14 @@ codebook id_oficina
 *******************************************************************************
 * 					8. Estimación IV (MC2E)
 *******************************************************************************
-use estimation_sample
+clear all
+set more off
+
+* Descargar la base directamente desde GitHub (versión RAW)
+copy "https://raw.githubusercontent.com/9marlon9/Taller-EcAv-2/master/Bases/estimation_sample.dta" "estimation_sample.dta", replace
+
+* Abrir la base
+use "estimation_sample.dta", clear
 
 * 2) Medias de outcomes en NO rechazadas (para la tabla del enunciado)
 foreach y of varlist Nacimiento Muerte Infeccion {
